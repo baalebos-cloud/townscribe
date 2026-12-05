@@ -1,5 +1,5 @@
 ---
-title: FCTA Seals Next Cash & Carry Linked to Obi Amid Questions of Political Motive
+title: FCTA Seals Obi's Supermarket Amid Questions of Political Motive
 description: Court-ordered closure of major Abuja supermarket linked to Peter
   Obi’s family leaves 500 workers and small businesses in limbo as authorities
   stay silent on details.
@@ -14,7 +14,7 @@ seoKeyword: FCTA seals Next Cash & Carry Abuja, Peter Obi supermarket sealed,
   AMAC court order Next Cash Carry, Ndibe Obi Next Cash & Carry, opposition
   business targeted Abuja, FCTA AMAC supermarket closure 2026, Next Cash & Carry
   Jahi, 500 jobs threatened Abuja supermarket.
-seoTitle: FCTA Seals Next Cash & Carry Linked to Obi Amid Questions of Political Motive
+seoTitle: FCTA Seals Obi's Supermarket Amid Questions of Political Motive
 seoDescription: Court-ordered closure of major Abuja supermarket linked to Peter
   Obi’s family leaves 500 workers and small businesses in limbo as authorities
   stay silent
