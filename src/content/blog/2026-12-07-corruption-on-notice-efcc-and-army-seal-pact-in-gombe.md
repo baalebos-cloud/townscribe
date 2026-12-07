@@ -8,7 +8,7 @@ author: AFOLABI OLAIYA
 authorRole: Admin
 category: governance
 breaking: false
-heroImage: /townscribe-img.jpg
+heroImage: /images/uploads/efcc-logo.webp
 seo_divider: ""
 seoKeyword: Brigadier General M.S. Sule’s courtesy visit to the EFCC Gombe Zonal
   Directorate on December 4 signals renewed inter-agency synergy, with
