@@ -1,5 +1,5 @@
 ---
-title: "Corruption on Notice: EFCC and Army Seal Pact in Gombe"
+title: "Corruption on Notice: EFCC, Nigerian Army Seal Pact in Gombe"
 description: Brigadier General M.S. Sule’s courtesy visit to the EFCC Gombe
   Zonal Directorate on December 4 signals renewed inter-agency synergy, with
   cybercrime among youths flagged as a major threat requiring collective action
@@ -13,7 +13,7 @@ seo_divider: ""
 seoKeyword: Brigadier General M.S. Sule’s courtesy visit to the EFCC Gombe Zonal
   Directorate on December 4 signals renewed inter-agency synergy, with
   cybercrime
-seoTitle: "Corruption on Notice: EFCC and Army Seal Pact in Gombe"
+seoTitle: "Corruption on Notice: EFCC, Nigerian Army Seal Pact in Gombe"
 seoDescription: Brigadier General M.S. Sule’s courtesy visit to the EFCC Gombe
   Zonal Directorate on December 4 signals renewed inter-agency synergy, with
   cybercrime
