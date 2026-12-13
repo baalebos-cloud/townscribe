@@ -9,7 +9,7 @@ author: AFOLABI OLAIYA
 authorRole: Admin
 category: sport
 breaking: false
-heroImage: /images/uploads/2309724546__.avif
+heroImage: /images/uploads/united.jpeg
 seo_divider: ""
 seoKeyword: "Manchester United, Crystal Palace, Mauricio Pochettino,
   Jean-Philippe Mateta, Premier League relegation Man Utd 19th, Crystal Palace
