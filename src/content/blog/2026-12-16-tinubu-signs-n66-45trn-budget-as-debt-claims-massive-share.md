@@ -1,5 +1,5 @@
 ---
-title: Tinubu Signs N66.45trn Budget as Debt Claims Massive Share
+title: Debt Dominates as Tinubu Approves Record N66.45trn Budget
 description: Revised 2026 Appropriation Act allocates N20.2 trillion to debt
   servicing and N25.4 trillion to capital projects through March 2027.
 pubDate: 2026-12-17T00:08:00.000+01:00
@@ -12,7 +12,7 @@ seo_divider: ""
 seoKeyword: Tinubu signs 2026 budget, N66.45 trillion appropriation bill,
   Nigeria debt servicing N20.2trn, 2026 Appropriation Act, Bayo Onanuga
   statement, capital expenditure N25.4trn, Federal Government budget 2027.
-seoTitle: Tinubu Signs N66.45trn Budget as Debt Claims Massive Share
+seoTitle: Debt Dominates as Tinubu Approves Record N66.45trn Budget
 seoDescription: Revised 2026 Appropriation Act allocates N20.2 trillion to debt
   servicing and N25.4 trillion to capital projects through March 2027.
 seo_gatekeeper: PASS
