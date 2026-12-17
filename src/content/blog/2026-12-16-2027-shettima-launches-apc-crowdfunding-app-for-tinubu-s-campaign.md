@@ -8,7 +8,13 @@ author: AFOLABI Olaiya
 authorRole: Admin
 category: politics
 breaking: false
-heroImage: /townscribe-img.jpg
+heroImage: /images/uploads/shettima-launches-apc-crowdfunding-app-for-tinubu-s-campaign.jpeg
+gallery:
+  - /images/uploads/shettima-launches-apc-crowdfunding-app-for-tinubu-s-campaign-1.jpeg
+  - /images/uploads/shettima-launches-apc-crowdfunding-app-for-tinubu-s-campaign-2.jpeg
+  - /images/uploads/shettima-launches-apc-crowdfunding-app-for-tinubu-s-campaign-3.jpeg
+  - /images/uploads/shettima-launches-apc-crowdfunding-app-for-tinubu-s-campaign-4.jpeg
+  - /images/uploads/shettima-launches-apc-crowdfunding-app-for-tinubu-s-campaign-5.jpeg
 seo_divider: ""
 seoKeyword: APC crowdfunding application, Shettima launches APC crowdfunding
   app, Tinubu 2027 presidential campaign, APC 2027 election, Kashim Shettima
