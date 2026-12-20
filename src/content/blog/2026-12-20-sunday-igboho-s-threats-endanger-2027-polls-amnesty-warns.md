@@ -1,5 +1,5 @@
 ---
-title: Sunday Igboho’s Threats Endanger 2027 Polls, Amnesty Warns
+title: Sunday Igboho’s Threats Endanger 2027 Polls, Amnesty Int'l Warns
 description: Human rights group demands probe into Yoruba activist’s armed
   network and ethnically charged warnings against opposition campaigning in the
   Southwest.
