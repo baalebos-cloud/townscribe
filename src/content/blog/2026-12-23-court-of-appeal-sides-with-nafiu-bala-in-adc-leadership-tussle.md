@@ -1,5 +1,5 @@
 ---
-title: Court of Appeal Sides with Nafiu Bala in ADC Leadership Tussle
+title: "BREAKING: Court of Appeal Sides with Nafiu Bala in ADC Leadership Tussle"
 description: Appellate court affirms locus standi, rejects disputed resignation
   letter and upholds tenure claims in ongoing crisis that threatens opposition
   plans for 2027.
