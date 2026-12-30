@@ -33,3 +33,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# real worker config (use the .example files)
+workers/*/wrangler.toml

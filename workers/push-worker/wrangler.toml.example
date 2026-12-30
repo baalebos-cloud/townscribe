@@ -1,0 +1,16 @@
+# Copy to wrangler.toml and fill in your own IDs. Never put secrets here.
+name = "townscribe-push-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[kv_namespaces]]
+binding = "PUSH_SUBSCRIPTIONS"
+id = "<your-push-kv-id>"
+
+[vars]
+VAPID_PUBLIC_KEY = "<base64url public key>"
+VAPID_SUBJECT = "mailto:you@example.com"
+
+# Secrets (set with: npx wrangler secret put <NAME>)
+#   VAPID_PRIVATE_KEY
+#   NOTIFY_SECRET   (same value as the NOTIFY_SECRET GitHub Actions secret)

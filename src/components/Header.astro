@@ -3,6 +3,7 @@ import { AUTH_API, PUSH_API, SOCIAL_LINKS } from '../consts';
 import SocialIcon from './SocialIcon.astro';
 import { CATEGORIES } from '../categories';
 import HeaderLink from './HeaderLink.astro';
+import { SITE_TITLE } from '../consts';
 import TvIcon from './TvIcon.astro';
 
 // Path without trailing slash, for highlighting the current section
@@ -41,10 +42,10 @@ const todayLabel = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'num
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
-      <a class="brand" href="/" aria-label="TownScribe Media home">
+      <a class="brand" href="/" aria-label={`${SITE_TITLE} home`}>
         <img src="/townscribe-img.jpg" alt="" width="46" height="46" />
         <span class="brand-text">
-          <span class="brand-name">TownScribe</span>
+          <span class="brand-name">{SITE_TITLE}</span>
           <span class="brand-tag">Local news · Global reach</span>
         </span>
       </a>

@@ -1,0 +1,16 @@
+# Copy to wrangler.toml and fill in your own IDs. Never put secrets here.
+name = "townscribe-auth"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "townscribe-users"
+database_id = "<your-d1-database-id>"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "<your-sessions-kv-id>"   # use a namespace separate from the push worker's
+
+# Secret (set with: npx wrangler secret put BREVO_API_KEY)
+#   BREVO_API_KEY
