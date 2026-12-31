@@ -101,6 +101,8 @@ jobs:
             echo "::notice title=Social posting skipped::N8N_WEBHOOK_URL or N8N_WEBHOOK_SECRET is not set."
             exit 0
           fi
+          # One failed article must not stop the rest; the job still fails at the end
+          failed=0
           while IFS= read -r file; do
             [ -z "$file" ] && continue
             name=$(basename "$file"); slug="${name%.*}"
@@ -132,12 +134,17 @@ jobs:
               image = "https://news.townscribe.org" + image
           print(json.dumps({"title": str(meta["title"]).strip(), "url": url, "image": image}))
           PY
-            )
+            ) || { echo "::error title=Not posted to social::Could not read $file"; failed=1; continue; }
             # No automatic retry: a repeated request would post twice
-            curl -fsS -X POST "$N8N_WEBHOOK_URL" \
+            if ! curl -fsS -X POST "$N8N_WEBHOOK_URL" \
               -H "Authorization: ${N8N_WEBHOOK_SECRET}" \
               -H "Content-Type: application/json" \
-              -d "$payload"
+              -d "$payload"; then
+              echo "::error title=Not posted to social::The webhook call failed for $url"
+              failed=1
+              continue
+            fi
             echo
             echo "Sent to social dispatch: $url" >> "$GITHUB_STEP_SUMMARY"
           done <<< "$FILES"
+          exit "$failed"
