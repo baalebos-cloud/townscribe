@@ -189,7 +189,7 @@ async function handleVerifyEmail(request, env) {
 	if (new Date(verification.expires_at) < new Date()) {
 		return new Response('Verification link has expired. Please register again.', { status: 400, headers: CORS });
 	}
-	await env.DB.prepare('UPDATE users SET email_verified = 1, updated_at = datetime("now") WHERE id = ?').bind(verification.user_id).run();
+	await env.DB.prepare('UPDATE users SET email_verified = 1, updated_at = datetime(\'now\') WHERE id = ?').bind(verification.user_id).run();
 	await env.DB.prepare('DELETE FROM email_verifications WHERE token = ?').bind(token).run();
 	return Response.redirect(`${SITE_URL}/?verified=1`, 302);
 }
@@ -242,7 +242,7 @@ async function handleResetPassword(request, env) {
 	const { userId } = JSON.parse(data);
 	const passwordHash = await hashPassword(password);
 	// Opening the emailed link proves the reader owns the address, so the account counts as verified.
-	await env.DB.prepare('UPDATE users SET password_hash = ?, email_verified = 1, updated_at = datetime("now") WHERE id = ?').bind(passwordHash, userId).run();
+	await env.DB.prepare('UPDATE users SET password_hash = ?, email_verified = 1, updated_at = datetime(\'now\') WHERE id = ?').bind(passwordHash, userId).run();
 	// Sign out every existing session for this account.
 	await env.SESSIONS.put(`pwd_changed_${userId}`, String(Date.now()), { expirationTtl: SESSION_TTL_SECONDS });
 	return json({ success: true, message: 'Your password has been changed. You can now sign in.' });
@@ -310,7 +310,7 @@ async function handleUpdateProfile(request, env) {
 	if (!session) return json({ error: 'Unauthorized' }, 401);
 	const { displayName, avatarUrl } = await readJson(request);
 	if (!displayName || displayName.length < 2) return json({ error: 'Display name must be at least 2 characters' }, 400);
-	await env.DB.prepare('UPDATE users SET display_name = ?, avatar_url = ?, updated_at = datetime("now") WHERE id = ?').bind(displayName, avatarUrl || '', session.userId).run();
+	await env.DB.prepare('UPDATE users SET display_name = ?, avatar_url = ?, updated_at = datetime(\'now\') WHERE id = ?').bind(displayName, avatarUrl || '', session.userId).run();
 	return json({ success: true });
 }
 
