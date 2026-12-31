@@ -15,6 +15,8 @@ jobs:
   notify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      files: ${{ steps.new.outputs.files }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,3 +79,72 @@ jobs:
               echo "::warning title=Some news alerts failed::${failed} of $((sent + failed)) alerts were not delivered (expired or invalid subscriptions)."
             fi
           done <<< "$FILES"
+
+  # A separate job, so a push-notification failure does not block social posts
+  # and re-running one does not repeat the other.
+  social:
+    needs: notify
+    if: ${{ !cancelled() && needs.notify.outputs.files != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send each new article to the social dispatch webhook
+        env:
+          N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+          N8N_WEBHOOK_SECRET: ${{ secrets.N8N_WEBHOOK_SECRET }}
+          FILES: ${{ needs.notify.outputs.files }}
+        run: |
+          set -euo pipefail
+          if [ -z "$N8N_WEBHOOK_URL" ] || [ -z "$N8N_WEBHOOK_SECRET" ]; then
+            echo "::notice title=Social posting skipped::N8N_WEBHOOK_URL or N8N_WEBHOOK_SECRET is not set."
+            exit 0
+          fi
+          # One failed article must not stop the rest; the job still fails at the end
+          failed=0
+          while IFS= read -r file; do
+            [ -z "$file" ] && continue
+            name=$(basename "$file"); slug="${name%.*}"
+            url_slug=$(printf '%s' "$slug" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9 _-]+//g; s/ /-/g')
+            case "$file" in
+              src/content/tv/*) section="tv" ;;
+              *)                section="blog" ;;
+            esac
+            url="https://news.townscribe.org/${section}/${url_slug}"
+
+            # Never post a link that is not live yet
+            live=false
+            for i in $(seq 1 60); do
+              if curl -fsS -o /dev/null "$url"; then live=true; break; fi
+              echo "Waiting for $url ($i/60)"; sleep 15
+            done
+            if [ "$live" != true ]; then
+              echo "::warning title=Not posted to social::$url was not live after 15 minutes."
+              continue
+            fi
+
+            # Read the front matter as YAML so quoted and multi-line titles come through intact
+            payload=$(python3 - "$file" "$url" <<'PY'
+          import json, sys, yaml
+          path, url = sys.argv[1], sys.argv[2]
+          meta = yaml.safe_load(open(path, encoding="utf-8").read().split("---", 2)[1])
+          image = meta.get("heroImage") or meta.get("thumbnail") or ""
+          if image.startswith("/"):
+              image = "https://news.townscribe.org" + image
+          print(json.dumps({"title": str(meta["title"]).strip(), "url": url, "image": image}))
+          PY
+            ) || { echo "::error title=Not posted to social::Could not read $file"; failed=1; continue; }
+            # No automatic retry: a repeated request would post twice
+            if ! curl -fsS -X POST "$N8N_WEBHOOK_URL" \
+              -H "Authorization: ${N8N_WEBHOOK_SECRET}" \
+              -H "Content-Type: application/json" \
+              -d "$payload"; then
+              echo "::error title=Not posted to social::The webhook call failed for $url"
+              failed=1
+              continue
+            fi
+            echo
+            echo "Sent to social dispatch: $url" >> "$GITHUB_STEP_SUMMARY"
+          done <<< "$FILES"
+          exit "$failed"
