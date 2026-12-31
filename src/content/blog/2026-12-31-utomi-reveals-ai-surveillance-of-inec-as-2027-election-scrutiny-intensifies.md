@@ -8,7 +8,7 @@ author: AFOLABI OLAIYA
 authorRole: Admin
 category: politics
 breaking: false
-heroImage: /townscribe-img.jpg
+heroImage: /images/uploads/pat-utomi.jpg
 seo_divider: ""
 seoKeyword: Pat Utomi AI INEC 2027, Nigerian tech experts monitor INEC servers,
   Mundx Analytics Ade Balogun, Daniel Tanimowo VoteEye, election manipulation
