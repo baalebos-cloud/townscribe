@@ -3,6 +3,7 @@
 // list, category sections and the TownScribe TV band.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostGrid from '../components/PostGrid.astro';
+import NewYearBanner from '../components/NewYearBanner.astro';
 import StoryCard from '../components/StoryCard.astro';
 import TvIcon from '../components/TvIcon.astro';
 import VideoGrid from '../components/VideoGrid.astro';
@@ -64,6 +65,8 @@ const stamp = (d: Date) => (dayKey(d) === dayKey(now) ? timeFmt.format(d) : date
 	)}
 
 	<div class="wrap">
+		<NewYearBanner />
+
 		{liveNow && (
 			<a class="live-banner" href={liveNow.href}>
 				<span class="dot" aria-hidden="true"></span>

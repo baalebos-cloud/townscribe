@@ -844,6 +844,17 @@ const todayLabel = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'num
     .brand-name { font-size: 1.3rem; }
     .brand-tag { display: none; }
   }
+  /* Phones: tighten the masthead so the full site name fits beside the buttons */
+  @media (max-width: 520px) {
+    .mast-row { gap: 8px; }
+    .mast-left { gap: 6px; }
+    .brand { gap: 8px; }
+    .brand img { width: 34px; height: 34px; }
+    .brand-name { font-size: 1.05rem; }
+    .right-actions { gap: 6px; }
+    .signin-btn { padding: 0.45rem 0.7rem; font-size: 0.8rem; }
+    .theme-toggle { width: 34px; height: 34px; }
+  }
   @media (max-width: 380px) {
     .brand-text { display: none; }
   }
