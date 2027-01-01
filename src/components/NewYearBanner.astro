@@ -1,0 +1,164 @@
+---
+// Seasonal New Year greeting with live fireworks. Shows from 31 Dec 2026 to
+// 7 Jan 2027 (Lagos time), can be closed by the reader, and removes itself after.
+const messages = [
+	'From all of us at Townscribe Media, thank you for reading.',
+	'Wishing you and your family a peaceful 2027.',
+	'Here’s to good health and prosperity in the year ahead.',
+];
+---
+
+<section class="ny" id="ny-banner" aria-label="New Year greeting" hidden>
+	<canvas class="ny-sky" aria-hidden="true"></canvas>
+	<div class="ny-text">
+		<p class="ny-title">Happy New Year <span>2027</span></p>
+		<p class="ny-sub">
+			{messages.map((m, i) => <span class:list={['ny-msg', { on: i === 0 }]}>{m}</span>)}
+		</p>
+	</div>
+	<button type="button" class="ny-close" aria-label="Close New Year greeting">×</button>
+</section>
+
+<script is:inline>
+	(function () {
+		var el = document.getElementById('ny-banner');
+		var now = Date.now();
+		var start = Date.parse('2026-12-31T00:00:00+01:00');
+		var end = Date.parse('2027-01-08T00:00:00+01:00');
+		var closed = false;
+		try { closed = localStorage.getItem('ny2027-closed') === '1'; } catch (e) {}
+		if (closed || now < start || now >= end) return;
+		el.hidden = false;
+
+		var stopped = false;
+		var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (!reduce) show();
+
+		function show() {
+			var msgs = el.querySelectorAll('.ny-msg'), m = 0;
+			var timer = setInterval(function () {
+				if (stopped) return clearInterval(timer);
+				msgs[m].classList.remove('on');
+				m = (m + 1) % msgs.length;
+				msgs[m].classList.add('on');
+			}, 3200);
+
+			var cv = el.querySelector('.ny-sky'), ctx = cv.getContext('2d');
+			var colors = ['#f2c14e', '#ff6b7d', '#8ab8ff', '#7ee0a1', '#ffffff'];
+			var rockets = [], sparks = [], w = 0, h = 0, last = 0, next = 0, visible = true;
+			function size() {
+				var r = window.devicePixelRatio || 1;
+				w = cv.clientWidth; h = cv.clientHeight;
+				cv.width = w * r; cv.height = h * r;
+				ctx.setTransform(r, 0, 0, r, 0, 0);
+			}
+			function pick() { return colors[Math.floor(Math.random() * colors.length)]; }
+			function launch() {
+				// mostly to the sides, so the greeting stays readable
+				var side = Math.random() < 0.5 ? Math.random() * 0.26 : 0.74 + Math.random() * 0.26;
+				rockets.push({ x: w * side, y: h, top: h * (0.18 + Math.random() * 0.4), c: pick() });
+			}
+			function burst(x, y, c) {
+				var n = 70;
+				for (var i = 0; i < n; i++) {
+					var a = (i / n) * Math.PI * 2, v = 55 + Math.random() * 120;
+					sparks.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: c });
+				}
+			}
+			function frame(t) {
+				if (stopped) return;
+				var dt = Math.min((t - last) / 1000 || 0, 0.05);
+				last = t;
+				if (visible) {
+					if (t > next) { launch(); next = t + 260 + Math.random() * 260; }
+					ctx.globalCompositeOperation = 'destination-out';
+					ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(0,0,0,' + Math.min(1, dt * 9) + ')';
+					ctx.fillRect(0, 0, w, h);
+					ctx.globalCompositeOperation = 'source-over';
+					rockets = rockets.filter(function (k) {
+						k.y -= 220 * dt;
+						ctx.globalAlpha = 0.9; ctx.fillStyle = k.c;
+						ctx.fillRect(k.x - 1.5, k.y, 3, 16);
+						if (k.y > k.top) return true;
+						burst(k.x, k.y, k.c);
+						return false;
+					});
+					sparks = sparks.filter(function (p) {
+						p.life -= dt * 0.62;
+						if (p.life <= 0) return false;
+						p.vy += 45 * dt; p.vx *= 0.98; p.vy *= 0.98;
+						p.x += p.vx * dt; p.y += p.vy * dt;
+						ctx.globalAlpha = p.life; ctx.fillStyle = p.c;
+						ctx.beginPath(); ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2); ctx.fill();
+						return true;
+					});
+				}
+				requestAnimationFrame(frame);
+			}
+			size();
+			window.addEventListener('resize', size);
+			// rest the animation while the banner is scrolled out of view
+			if ('IntersectionObserver' in window) {
+				new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(el);
+			}
+			requestAnimationFrame(frame);
+		}
+
+		el.querySelector('.ny-close').addEventListener('click', function () {
+			stopped = true;
+			el.hidden = true;
+			try { localStorage.setItem('ny2027-closed', '1'); } catch (e) {}
+		});
+	})();
+</script>
+
+<style>
+	.ny {
+		position: relative;
+		overflow: hidden;
+		margin: 16px 0 4px;
+		padding: 54px 56px;
+		border-radius: 14px;
+		border-bottom: 3px solid #e2b240;
+		background: radial-gradient(120% 160% at 50% 0%, #17406f 0%, #0b2545 45%, #060f20 100%);
+		color: #fff;
+		text-align: center;
+	}
+	.ny[hidden] { display: none; }
+	.ny-text { position: relative; z-index: 1; }
+	.ny-title {
+		text-shadow: 0 2px 14px rgba(6, 15, 32, 0.9);
+		margin: 0;
+		font-family: var(--font-head);
+		font-weight: 800;
+		font-size: clamp(1.7rem, 4.6vw, 2.9rem);
+		line-height: 1.1;
+		letter-spacing: -0.01em;
+	}
+	.ny-sub { display: grid; margin: 10px auto 0; max-width: 34em; color: #cfd9e8; font-family: var(--font-read); font-size: 1.02rem; line-height: 1.45; }
+	.ny-msg { grid-area: 1 / 1; opacity: 0; transform: translateY(8px); transition: opacity 0.6s, transform 0.6s; }
+	.ny-msg.on { opacity: 1; transform: none; }
+	.ny-title span {
+		display: inline-block;
+		text-shadow: none;
+		background: linear-gradient(100deg, #f2c14e 30%, #fff6d8 50%, #f2c14e 70%) 0 0 / 220% 100%;
+		background-clip: text; -webkit-background-clip: text; color: transparent;
+		animation: ny-shine 2.6s linear infinite, ny-beat 2.6s ease-in-out infinite;
+	}
+	@keyframes ny-shine { from { background-position: 110% 0; } to { background-position: -110% 0; } }
+	@keyframes ny-beat { 0%, 100% { scale: 1; } 50% { scale: 1.07; } }
+	.ny-close {
+		position: absolute; top: 6px; right: 8px; z-index: 2;
+		width: 36px; height: 36px; border: 0; border-radius: 50%;
+		background: transparent; color: #fff; font-size: 24px; cursor: pointer;
+	}
+	.ny-close:hover, .ny-close:focus-visible { background: rgba(255, 255, 255, 0.14); }
+	.ny-sky { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+	@media (prefers-reduced-motion: reduce) {
+		.ny-title span { animation: none; }
+	}
+	@media (max-width: 640px) {
+		.ny { padding: 40px 20px 22px; }
+		.ny-sky { opacity: 0.8; }
+	}
+</style>
