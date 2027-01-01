@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
 	const url = (path: string, opts: { lastmod?: Date; changefreq: string; priority: string }) =>
 		`<url><loc>${xmlEscape(base + path)}</loc>${opts.lastmod ? `<lastmod>${opts.lastmod.toISOString()}</lastmod>` : ''}<changefreq>${opts.changefreq}</changefreq><priority>${opts.priority}</priority></url>`;
 
-	const staticPages = ['', '/blog', '/tv', '/about', '/contact', '/privacy-policy', '/terms-of-service'].map((path) =>
+	const staticPages = ['', '/blog', '/tv', '/about', '/editorial-policy', '/contact', '/privacy-policy', '/terms-of-service'].map((path) =>
 		url(path, { changefreq: path === '' || path === '/blog' || path === '/tv' ? 'hourly' : 'monthly', priority: path === '' ? '1.0' : '0.5' }),
 	);
 
