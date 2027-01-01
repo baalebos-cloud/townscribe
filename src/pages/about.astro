@@ -1,52 +1,46 @@
 ---
 import Layout from '../layouts/Page.astro';
+import { DEVELOPER } from '../consts';
 ---
 
 <Layout
-	heading="About Me"
-	title="About Me"
-	description="Where Every Story Breathes..."
-	heroImage="/townscribe-img.jpg"
+	heading="About Us"
+	title="About Us - TownScribe Media"
+	description="TownScribe Media is an online news publication based in Ado-Ekiti, Nigeria, founded in 2026."
 >
 	<p>
-		In a world drowning in noise, manipulated narratives, and forgotten voices, TownScribe was born to stand for something different — something real.
+		<strong>TownScribe Media</strong> is an online news publication based in Ado-Ekiti, Ekiti State, Nigeria.
+		It was started in 2026 to report the stories that matter to people in our towns, across Nigeria and beyond.
 	</p>
 
+	<h2>What we cover</h2>
 	<p>
-		We are not just a blogging platform. We are the voice behind untold stories, the echo of silenced opinions, and the home for truth, passion, pain, hope, culture, and humanity.
+		News, politics, governance, crime, business, world affairs, sport, entertainment, lifestyle, health and
+		technology, with opinion articles, Pidgin news, job notices and TownScribe TV.
 	</p>
 
-	<p>
-		At TownScribe, we believe stories are more than words on a screen. Stories heal. Stories expose. Stories inspire revolutions. Behind every headline is a human being. Behind every struggle is a voice longing to be heard. And behind every community is a story powerful enough to change the world.
-	</p>
-
-	<h3>Built For the Thinkers & the Fighters</h3>
-	<p>
-		This platform was built for the dreamers, the thinkers, and the everyday people whose experiences deserve light instead of silence. From breaking news and politics to entertainment, lifestyle, sports, culture, and deep human-interest features, we are committed to delivering content that does not just inform your mind — it touches your soul.
-	</p>
-
-	<p>
-		We refuse to let truth fade into darkness.<br />
-		We refuse to let powerful stories die unheard.<br />
-		We refuse to become another empty voice in the crowd.
-	</p>
-
-	<p>
-		TownScribe exists to connect hearts, spark conversations, challenge perspectives, and remind people that their voices still matter in a world constantly trying to silence them.
-	</p>
-
-	<p>
-		Every click here is more than a visit. It is a connection. A feeling. A shared experience. A reminder that somebody, somewhere, understands.
-	</p>
-
+	<h2>Who runs TownScribe</h2>
 	<ul>
-		<li>This is more than media.</li>
-		<li>This is a movement.</li>
-		<li>This is identity.</li>
-		<li>This is TownScribe.</li>
+		<li><strong>Publisher:</strong> Afolabi Olaiya Idowu</li>
+		<li><strong>Editor (Admin):</strong> Afolabi Olaiya</li>
+		<li><strong>Based in:</strong> Ado-Ekiti, Ekiti State, Nigeria</li>
 	</ul>
 
+	<h2>How we work</h2>
 	<p>
-		<strong>Where Every Story Breathes. Where Every Voice Lives Forever.</strong>
+		Our <a href="/editorial-policy">Editorial Policy</a> explains how we handle sources, corrections, opinion
+		and advertising. To send a story, a complaint or a correction, please <a href="/contact">contact us</a>.
 	</p>
+
+	<h2>Website developer</h2>
+	<p>
+		This website is developed and maintained by <strong>{DEVELOPER.name}</strong>.
+	</p>
+	<ul>
+		{DEVELOPER.sameAs.map((url) => (
+			<li><a href={url} target="_blank" rel="noopener">{url.replace(/^https?:\/\/(www\.)?/, '')}</a></li>
+		))}
+	</ul>
+
+	<p><em>Where every story breathes.</em></p>
 </Layout>
